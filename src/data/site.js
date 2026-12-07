@@ -2,7 +2,7 @@
 export const SITE = {
   name: 'HTML Playground',
   origin: 'https://html.vivekbhange.tech',
-  repo: 'https://github.com/vivekbhange-hub/html-playground',
+  repo: 'https://github.com/vivekbhange/html-playground',
   author: 'Vivek Bhange',
   authorUrl: 'https://vivekbhange.tech',
   hub: 'https://vivekbhange.tech/tools/',
