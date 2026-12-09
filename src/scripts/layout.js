@@ -120,9 +120,50 @@ export function lineNumbers(ta) {
   draw();
 }
 
+/**
+ * Full screen for the preview. Uses the browser's real full screen where it exists (Esc leaves it); where it
+ * doesn't (iPhone Safari), the preview covers the page instead, with the same Exit button.
+ * The preview's iframe is replaced on every run, so the stage around it is what goes full screen.
+ */
+export function previewFullscreen(root) {
+  const stage = root.querySelector('[data-stage]');
+  const btn = root.querySelector('[data-fullscreen]');
+  if (!stage || !btn) return;
+  const exitBtn = stage.querySelector('[data-exit-full]');
+  const isOn = () => document.fullscreenElement === stage || stage.classList.contains('is-max');
+  const sync = () => {
+    const on = isOn();
+    btn.setAttribute('aria-pressed', String(on));
+    btn.textContent = on ? 'Exit full screen' : 'Full screen';
+  };
+  const cover = (on) => {
+    stage.classList.toggle('is-max', on);
+    document.documentElement.classList.toggle('stage-max', on);
+    sync();
+  };
+  const enter = async () => {
+    if (document.fullscreenEnabled && stage.requestFullscreen) {
+      try { await stage.requestFullscreen({ navigationUI: 'hide' }); return; } catch {}
+    }
+    cover(true);
+    exitBtn.focus();
+  };
+  const exit = async () => {
+    if (document.fullscreenElement) { try { await document.exitFullscreen(); } catch {} }
+    cover(false);
+    btn.focus();
+  };
+  btn.addEventListener('click', () => (isOn() ? exit() : enter()));
+  exitBtn.addEventListener('click', exit);
+  document.addEventListener('fullscreenchange', sync);
+  // Esc for the cover fallback (real full screen handles Esc itself).
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && stage.classList.contains('is-max')) exit(); });
+}
+
 /** Everything at once for a tool page. */
 export function setupLayout(root, key) {
   fitToScreen();
   root.querySelectorAll('textarea').forEach(lineNumbers);
   root.querySelectorAll('[data-split]').forEach((box) => splitter(box, key));
+  previewFullscreen(root);
 }

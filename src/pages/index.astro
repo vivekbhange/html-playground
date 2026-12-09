@@ -23,6 +23,7 @@ const tabs = [['html', 'HTML'], ['css', 'CSS'], ['js', 'JavaScript']];
         <button type="button" class="tb-btn" data-view="write" aria-pressed="false">Code</button>
         <button type="button" class="tb-btn" data-view="split" aria-pressed="true">Split</button>
         <button type="button" class="tb-btn" data-view="preview" aria-pressed="false">Preview</button>
+        <button type="button" class="tb-btn" data-fullscreen aria-pressed="false" title="Show the preview on the whole screen. Press Esc to leave.">Full screen</button>
       </div>
     </div>
 
@@ -40,7 +41,10 @@ const tabs = [['html', 'HTML'], ['css', 'CSS'], ['js', 'JavaScript']];
         ))}
       </div>
       <div class="pane pane-out">
-        <div class="frame-host" data-frame-host></div>
+        <div class="stage" data-stage>
+          <div class="frame-host" data-frame-host></div>
+          <button type="button" class="stage-exit" data-exit-full>Exit full screen <kbd>Esc</kbd></button>
+        </div>
         <div class="console" data-console data-collapsed="false">
           <div class="console-head">
             <span>Console</span>

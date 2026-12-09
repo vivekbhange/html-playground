@@ -11,6 +11,7 @@ import { PAGES } from '../data/site.js';
         <label class="toggle net" title="Runs the page's scripts in the sandbox. Only for files you trust."><input type="checkbox" data-scripts /> Run scripts</label>
       </div>
       <div class="tb-group">
+        <button type="button" class="tb-btn" data-fullscreen aria-pressed="false" title="Show the preview on the whole screen. Press Esc to leave.">Full screen</button>
         <button type="button" class="tb-btn" data-act="to-playground">Edit in playground</button>
         <button type="button" class="tb-btn" data-act="clear">Clear</button>
       </div>
@@ -22,7 +23,10 @@ import { PAGES } from '../data/site.js';
       </div>
       <div class="col">
         <span class="col-label" data-mode-label>Rendered (scripts off)</span>
-        <div class="frame-host" data-frame-host></div>
+        <div class="stage" data-stage>
+          <div class="frame-host" data-frame-host></div>
+          <button type="button" class="stage-exit" data-exit-full>Exit full screen <kbd>Esc</kbd></button>
+        </div>
       </div>
     </div>
     <div class="statusbar"><span data-info>Nothing loaded yet.</span><span class="sr-only" data-announce aria-live="polite"></span></div>
