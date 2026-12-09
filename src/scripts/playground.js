@@ -3,9 +3,10 @@ import { createPreview, consoleView } from './preview.js';
 import { encode, decode, LONG_LINK } from '../lib/share.js';
 import { standalone, splitDocument } from '../lib/frame-doc.js';
 import { SAMPLE } from '../data/site.js';
+import { setupLayout } from './layout.js';
 
 const root = document.querySelector('[data-playground]');
-if (root) init(root);
+if (root) { setupLayout(root, 'html-playground:play'); init(root); }
 
 function init(root) {
   const $ = (s) => root.querySelector(s);

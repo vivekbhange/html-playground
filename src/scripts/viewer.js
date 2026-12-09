@@ -3,9 +3,10 @@
 import { createPreview } from './preview.js';
 import { encode } from '../lib/share.js';
 import { splitDocument } from '../lib/frame-doc.js';
+import { setupLayout } from './layout.js';
 
 const root = document.querySelector('[data-viewer]');
-if (root) init(root);
+if (root) { setupLayout(root, 'html-playground:viewer'); init(root); }
 
 function init(root) {
   const $ = (s) => root.querySelector(s);

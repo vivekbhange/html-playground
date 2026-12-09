@@ -1,5 +1,6 @@
 import { htmlToMarkdown } from '../lib/to-markdown.js';
 import { deflateSync, strToU8 } from 'fflate';
+import { setupLayout } from './layout.js';
 
 // Same share format as markdown.vivekbhange.tech (#md=…), so the result opens there directly.
 const mdLink = (md) => {
@@ -11,6 +12,7 @@ const mdLink = (md) => {
 
 const root = document.querySelector('[data-to-md]');
 if (root) {
+  setupLayout(root, 'html-playground:to-md');
   const $ = (s) => root.querySelector(s);
   const input = $('#input');
   const output = $('#output');

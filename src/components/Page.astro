@@ -23,15 +23,14 @@ const ld: object[] = [
 ];
 ---
 <Base title={`${page.title} | ${SITE.name}`} description={page.description} jsonLd={ld}>
-  <div class="wrap-wide">
-    <header class="page-head">
-      <h1>{page.h1}</h1>
-      <p class="lede">{page.sub ?? page.lede}</p>
-    </header>
-    <slot />
-  </div>
+  <!-- The tool fills the first screen; the page's heading and intro follow it. -->
+  <slot />
   <section class="section">
     <div class="wrap">
+      <header class="page-head">
+        <h1>{page.h1}</h1>
+        <p class="lede">{page.sub ?? page.lede}</p>
+      </header>
       <h2>How to use it</h2>
       {page.sub && <p class="intro">{page.lede}</p>}
       <ol class="steps">{page.steps.map((s) => <li>{s}</li>)}</ol>

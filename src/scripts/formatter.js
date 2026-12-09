@@ -1,7 +1,9 @@
 import { beautifyCode, minifyCode, guessLang } from '../lib/format.js';
+import { setupLayout } from './layout.js';
 
 const root = document.querySelector('[data-formatter]');
 if (root) {
+  setupLayout(root, 'html-playground:formatter');
   const $ = (s) => root.querySelector(s);
   const input = $('#input');
   const output = $('#output');
