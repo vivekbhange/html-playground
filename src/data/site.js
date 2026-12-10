@@ -112,7 +112,7 @@ button {
   padding: .6rem 1.2rem;
   border: 0;
   border-radius: 999px;
-  background: #0f7b6c;
+  background: #007a6b;
   color: white;
   cursor: pointer;
 }`,
