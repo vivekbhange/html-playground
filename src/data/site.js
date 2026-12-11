@@ -30,9 +30,9 @@ const SANDBOX = {
 export const PAGES = {
   home: {
     path: '/', name: 'HTML Playground',
-    title: 'HTML, CSS and JS Playground Online, Free',
-    description: 'Write HTML, CSS and JavaScript and see the result live, with a console. Sandboxed, private and free. Share by link or download one HTML file.',
-    h1: 'HTML, CSS and JavaScript playground',
+    title: 'Online HTML Playground: Live HTML, CSS and JS Editor',
+    description: 'Free online HTML playground: write HTML, CSS and JavaScript and see it live, with a console. Sandboxed and private. Share by link or download one HTML file.',
+    h1: 'HTML playground: HTML, CSS and JavaScript, live',
     sub: 'Write HTML, CSS and JS and see it live, with a console. Runs in a locked sandbox.',
     lede: 'Write HTML, CSS and JavaScript and see the result as you type, with a console for logs and errors. The preview runs in a locked-down sandbox, and nothing is uploaded.',
     steps: ['Type HTML, CSS and JavaScript in the three tabs, or open an .html file.', 'Watch the preview update. console.log output and errors appear in the console underneath.', 'Download the result as one .html file, or copy a share link.'],
