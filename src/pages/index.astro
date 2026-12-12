@@ -64,7 +64,21 @@ const tabs = [['html', 'HTML'], ['css', 'CSS'], ['js', 'JavaScript']];
       <span class="sr-only" data-announce aria-live="polite"></span>
     </div>
   </section>
+  <section slot="guide" class="share-guide" aria-labelledby="share-guide-heading">
+    <h3 id="share-guide-heading">Check a share link before sending it</h3>
+    <ol>
+      <li>Use <strong>Copy share link</strong> to include the HTML, CSS and JavaScript.</li>
+      <li>Paste the link into a private window, a fresh profile or a separate browser such as <a href="https://cloudbrowser.tv/browser-in-browser">Cloudbrowser</a>. The editor loads the shared code and waits for you to review it and press <strong>Run</strong>.</li>
+      <li>To pass the example on, use <strong>Copy share link</strong> again. The editor removes the code from the address bar after it loads. If a chat app cuts your link short, send the file from <strong>Download .html</strong>.</li>
+    </ol>
+  </section>
   <script>
     import '../scripts/playground.js';
   </script>
 </Page>
+
+<style>
+  .share-guide { max-width: 70ch; margin-top: 24px; }
+  .share-guide h3 { margin-bottom: 8px; }
+  .share-guide li + li { margin-top: 6px; }
+</style>
