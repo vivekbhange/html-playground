@@ -19,7 +19,7 @@
     "@fontsource-variable/roboto": "5.3.0",
     "astro": "7.4.7",
     "csso": "5.0.5",
-    "fflate": "0.8.3",
+    "fflate": "0.8.4",
     "js-beautify": "2.0.3",
     "terser": "5.51.4",
     "turndown": "7.2.5",
