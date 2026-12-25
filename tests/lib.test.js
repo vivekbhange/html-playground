@@ -59,6 +59,22 @@ test('standalone download and splitting a file back into editors', () => {
   assert.equal(ext.js, '', 'external and JSON-LD scripts stay in the HTML');
 });
 
+test('splitting a file moves only real JavaScript out of the HTML', () => {
+  for (const attrs of [
+    ' id="vs" type="x-shader/x-vertex"', ' id="d" type="application/json"', ' type=application/json', " type = 'text/template'",
+    ' type="text/babel"', ' type="module"', ' type="importmap"', ' type="application/ld+json"', ' type="speculationrules"',
+    ' src = "a.js"', ' SRC=a.js', ' language="vbscript"', ' data-note="a > b" type="text/x-handlebars"',
+  ]) {
+    const block = `<script${attrs}><style>b{}</style>{"a":1}</script>`;
+    assert.deepEqual(splitDocument(`${block}<script>go()</script>`), { html: block, css: '', js: 'go()' }, attrs);
+  }
+  for (const attrs of [
+    '', ' type=""', ' type', ' type="text/javascript"', ' type=TEXT/JavaScript', ' type=" application/javascript "', ' type="text/ecmascript"',
+    ' defer', ' data-src="x"', ' data-type="application/json"', ' language="JavaScript"', ' id="a>b"',
+  ]) assert.deepEqual(splitDocument(`<p>a</p><script${attrs}>go()</script>`), { html: '<p>a</p>', css: '', js: 'go()' }, attrs);
+  assert.deepEqual(splitDocument('<style media="print">p{}</style>\n<style>b{}</style><p>a</p>'), { html: '<p>a</p>', css: 'p{}\n\nb{}', js: '' });
+});
+
 test('beautify and minify', async () => {
   assert.equal(beautifyCode('<div><p>a</p></div>', 'html'), '<div>\n  <p>a</p>\n</div>\n');
   assert.equal(beautifyCode('a{color:red;margin:0}', 'css'), 'a {\n  color: red;\n  margin: 0\n}\n');

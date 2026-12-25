@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Fixed: opening a file moved shader, JSON and template `<script>` blocks into the JS tab, so the page's own code stopped running. Only real JavaScript moves now (#2).
+
 ## 0.1.0 (2026-12-01)
 
 First release at https://html.vivekbhange.tech.

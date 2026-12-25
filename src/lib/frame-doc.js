@@ -96,11 +96,38 @@ ${js.trim() ? `<script>\n${safeScript(js)}\n</script>\n` : ''}</body>
 `;
 }
 
-/** Splits a full .html file into the three editors: inline <style> and <script> blocks move out. */
+// The types a browser runs as a classic script (the HTML standard's list of JavaScript MIME types).
+const JS_TYPE = /^(?:(?:text|application)\/(?:x-)?(?:java|ecma)script|text\/(?:javascript1\.[0-5]|jscript|livescript))$/i;
+
+/** The value of one attribute in a tag's attribute text: null when it is missing, '' when it has no value. */
+function attr(attrs, name) {
+  for (const [, key, , dq, sq, bare] of attrs.matchAll(/([^\s"'<>\/=]+)(\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+)))?/g)) {
+    if (key.toLowerCase() === name) return dq ?? sq ?? bare ?? '';
+  }
+  return null;
+}
+
+/** True for an inline script that runs as ordinary JavaScript. Modules, data, shaders and templates do not. */
+function isPlainScript(attrs) {
+  if (attr(attrs, 'src') !== null) return false;
+  const type = attr(attrs, 'type');
+  const language = attr(attrs, 'language');
+  if (type === null) return !language || JS_TYPE.test(`text/${language}`);
+  return type === '' || JS_TYPE.test(type.trim());
+}
+
+/**
+ * Splits a full .html file into the three editors: inline <style> and JavaScript <script> blocks move out.
+ * Any other script (a module, JSON, a shader, a template) stays in the HTML with everything inside it.
+ */
 export function splitDocument(text) {
   let css = '', js = '';
-  let html = String(text).replace(/<style[^>]*>([\s\S]*?)<\/style>/gi, (_, c) => { css += (css ? '\n\n' : '') + c.trim(); return ''; });
-  html = html.replace(/<script(?![^>]*\bsrc=)(?![^>]*type=["']?(?:module|application\/ld\+json|importmap))[^>]*>([\s\S]*?)<\/script>/gi, (_, c) => { js += (js ? '\n\n' : '') + c.trim(); return ''; });
+  let html = String(text).replace(/<(style|script)(?=[\s>\/])((?:"[^"]*"|'[^']*'|[^>"'])*)>([\s\S]*?)<\/\1\s*>/gi, (all, tag, attrs, c) => {
+    if (tag.toLowerCase() === 'style') css += (css ? '\n\n' : '') + c.trim();
+    else if (isPlainScript(attrs)) js += (js ? '\n\n' : '') + c.trim();
+    else return all;
+    return '';
+  });
   const body = html.match(/<body[^>]*>([\s\S]*)<\/body>/i);
   // Keep the whole document only when its head loads something (stylesheets, external scripts).
   if (body && !/<link|<script/i.test(html.replace(body[0], ''))) html = body[1];
