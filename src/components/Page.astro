@@ -34,6 +34,7 @@ const ld: object[] = [
       <h2>How to use it</h2>
       {page.sub && <p class="intro">{page.lede}</p>}
       <ol class="steps">{page.steps.map((s) => <li>{s}</li>)}</ol>
+      <slot name="guide" />
     </div>
   </section>
   <section class="section">
